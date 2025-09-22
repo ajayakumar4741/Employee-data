@@ -1,0 +1,35 @@
+<form method="post">
+    {% csrf_token %}
+    <input type="search" name="search">
+    <button>search</button>
+    </form>
+    {{error}}
+    <table style="border: 2px solid black; border-collapse: collapse;">
+    <thead>
+        <th style="border: 1px solid black; padding: 8px;" >Name</th>
+        <th style="border: 1px solid black; padding: 8px;">ID</th>
+        <th style="border: 1px solid black; padding: 8px;">Company Name</th>
+        <th style="border: 1px solid black; padding: 8px;">Department</th>
+        <th style="border: 1px solid black; padding: 8px;">Joining Year</th>
+        <th style="border: 1px solid black; padding: 8px;">Salary</th>
+        <th style="border: 1px solid black; padding: 8px;">Bonus</th>
+        <th style="border: 1px solid black; padding: 8px;">Total Salary</th>
+        <th style="border: 1px solid black; padding: 8px;">Grade</th>
+    </thead>
+    <tbody>
+        {% for i in data %}
+        <tr>
+            <td>{{i.employee_name}}</td>
+            <td>{{i.employee_id}}</td>
+            <td>{{i.company_name}}</td>
+            <td>{{i.department}}</td>
+            <td>{{i.joining_year}}</td>
+            <td>{{i.salary}}</td>
+            <td>{{i.bonus}}</td>
+            <td>{{i.total_annual_salary}}</td>
+            <td>{{i.grade}}</td>
+            
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>

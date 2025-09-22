@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% if user.is_authenticated %}
+
+<table class="table table-stripped table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th scope="col"> Name</th>
+            <th scope="col">ID</th>
+            <th scope="col">Department</th>
+            <th scope="col">Company Name</th>
+            <th scope="col">Joining Year</th>
+            <th scope="col">Salary</th>
+            <th scope="col">Bonus</th>
+            <th scope="col">Total Annual Salary</th>
+            <th scope="col">Grade</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        {% if records %}
+        {% for record in records %}
+        <tr>
+            <td>{{record.employee_name}}
+                </td>
+            <td>{{record.employee_id}}</td>
+            <td>{{record.department}}</td>
+            <td>{{record.company_name}}</td>
+            <td>{{record.joining_year}}</td>
+            <td>{{record.salary}}</td>
+            <td>{{record.bonus}}%</td>
+            <td>{{record.total_annual_salary}}</td>
+            <td>{{record.grade}}</td>
+            <td><a href="{% url 'record' record.id %}">{{record.id}}</a></td>
+        </tr>
+        {% endfor %}
+        {% endif %}
+    </tbody>
+</table>
+{% else %}
+<div class="col-md-6 offset-md-3">
+    <h1>Login</h1>
+    <br>
+    <form action="{% url 'index' %}" method="post">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label for="exampleInputEmail1" class="form-label">Username</label>
+            <input type="text" class="form-control" name="username" required>
+
+        </div>
+        <div class="mb-3">
+            <label for="exampleInputPassword1" class="form-label">Password</label>
+            <input type="password" class="form-control" name="password" required>
+        </div>
+
+        <button type="submit" class="btn btn-success">Login</button>
+
+    </form>
+</div>
+{% endif %}
+{% endblock %}

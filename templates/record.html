@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    {{employee_record.employee_name}} 
+    
+  </div>
+  <div class="card-body">
+    
+    <p class="card-text">
+            
+            <strong>Name: </strong>{{employee_record.employee_name}} <br><br>
+            <strong>Department: </strong>{{employee_record.department}}<br><br>
+            <strong>Company name: </strong>{{employee_record.company_name}}<br><br>
+            <strong>Joining year: </strong>{{employee_record.joining_year}}<br><br>
+            <strong>salary: </strong>{{employee_record.salary}}<br><br>
+            <strong>Bonus: </strong>{{employee_record.bonus}}<br><br>
+            <strong>ID: </strong>{{employee_record.employee_id}}<br><br>
+    </p>
+    
+  </div>
+</div>
+<br>
+<a href="{% url 'index' %}"  class="btn btn-success">Back</a>
+<a href="{% url 'delete' employee_record.pk %}"  class="btn btn-danger">Delete</a>
+<a href="{% url 'update_record' employee_record.pk %}"  class="btn btn-success">Update</a>
+{% endblock %}
+
