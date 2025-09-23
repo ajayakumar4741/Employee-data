@@ -15,16 +15,29 @@ class Records(models.Model):
     def total_annual_salary(self):
         return (self.salary * 12) + (self.salary * self.bonus * 12 / 100)
 
+    # @property
+    # def grade(self):
+    #     total = self.total_annual_salary
+    #     if total >= 1000000:
+    #         return 'A'
+    #     elif 700000 <= total <= 1000000:
+    #         return 'B'
+    #     elif 500000 <= total < 700000:
+    #         return 'C'
+    #     elif 300000 <= total < 500000:
+    #         return 'D'
+    #     else:
+    #         return 'E'
     @property
     def grade(self):
         total = self.total_annual_salary
         if total >= 1000000:
             return 'A'
-        elif 700000 <= total <= 1000000:
+        elif total in range(700000,1000000):
             return 'B'
-        elif 500000 <= total < 700000:
+        elif total in range(500000,700000):
             return 'C'
-        elif 300000 <= total < 500000:
+        elif total in range(300000,500000):
             return 'D'
         else:
             return 'E'
